@@ -1,0 +1,6 @@
+ec\edu\espe\contactbook\view\ContactsBookSplash.class
+ec\edu\espe\contactbook\view\FrmLogin.class
+ec\edu\espe\contactbook\view\FrmContactsBook.class
+ec\edu\espe\contactbook\model\Contact.class
+ec\edu\espe\contactbook\view\FrmContacts.class
+ec\edu\espe\contactbook\view\FrmContacts$1.class
