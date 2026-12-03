@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mateo’s contact book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de menú (solo se ve en la pantalla principal) -->
+  <nav id="menubar" hidden>
+    <details class="menu">
+      <summary>Contacts Book</summary>
+      <button type="button" id="menuAbout">About</button>
+      <button type="button" id="menuExit">Exit</button>
+    </details>
+    <details class="menu">
+      <summary>Contacts</summary>
+      <button type="button" id="menuAdd">Add</button>
+      <button type="button" disabled>Find</button>
+    </details>
+  </nav>
+
+  <main>
+    <!-- Splash -->
+    <section id="splash" class="screen" hidden>
+      <h1>Mateo’s contact book</h1>
+      <p>0.9.1</p>
+      <p>(c)2026</p>
+      <p>The OOP designers</p>
+      <button type="button" id="splashContinue">Continue</button>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="screen" hidden>
+      <h1>Credentials</h1>
+      <label>User Name:
+        <input id="userName" type="text" autocomplete="username">
+      </label>
+      <label>Password:
+        <input id="password" type="password" autocomplete="current-password">
+      </label>
+      <label>Type:
+        <select id="userType">
+          <option>Admin</option>
+          <option>Customer</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button type="button" id="loginBtn">Login</button>
+        <button type="button" id="loginCancel" class="secondary">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Menú principal -->
+    <section id="menu" class="screen" hidden>
+      <h1>Contacts Book</h1>
+      <p>Use the Contacts menu to add a contact.</p>
+    </section>
+
+    <!-- Formulario de contactos -->
+    <section id="form" class="screen" hidden>
+      <h1>ADD CONTACTS</h1>
+      <label>Id:
+        <input id="id" type="text" inputmode="numeric">
+      </label>
+      <label>First Name:
+        <input id="firstName" type="text">
+      </label>
+      <label>Last Name:
+        <input id="lastName" type="text">
+      </label>
+      <label>Email:
+        <input id="email" type="text" inputmode="email">
+      </label>
+      <label class="inline">Known:
+        <input id="isKnown" type="checkbox"> Yes
+      </label>
+      <label>Cellphone:
+        <input id="cellPhoneNumber" type="text" inputmode="numeric">
+      </label>
+      <label>Type:
+        <select id="type">
+          <option>Friend</option>
+          <option>Family member</option>
+          <option>Job mate</option>
+          <option>Team mate</option>
+        </select>
+      </label>
+      <label>Gender:
+        <select id="gender">
+          <option>M</option>
+          <option>F</option>
+        </select>
+      </label>
+      <label>Hobbies:
+        <select id="hobbies" multiple size="7">
+          <option>Play soccer</option>
+          <option>Play guitar</option>
+          <option>Watch TV</option>
+          <option>Video Games</option>
+          <option>Listen to music</option>
+          <option>Reading</option>
+          <option>Cook</option>
+        </select>
+      </label>
+      <label>Instagram:
+        <input id="instagram" type="text">
+      </label>
+      <label>Birth Date (dd/MM/yyyy):
+        <input id="birthDate" type="text" placeholder="25/03/2002">
+      </label>
+      <label>Comments:
+        <textarea id="comments" rows="4"></textarea>
+      </label>
+      <div class="buttons">
+        <button type="button" id="saveBtn">Save</button>
+        <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+        <button type="button" id="returnBtn" class="secondary">Return</button>
+      </div>
+    </section>
+
+    <!-- Después de Exit / Cancel -->
+    <section id="closed" class="screen" hidden>
+      <h1>Application closed</h1>
+      <p>Reload the page to start again.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

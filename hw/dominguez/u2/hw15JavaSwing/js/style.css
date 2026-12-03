@@ -1,0 +1,128 @@
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --text: #1b2433;
+  --muted: #5b6678;
+  --accent: #1d3557;
+  --accent-text: #ffffff;
+  --border: #c5cdd9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12171f;
+    --surface: #1b2230;
+    --text: #e8ecf3;
+    --muted: #9aa5b8;
+    --accent: #7fa8e0;
+    --accent-text: #0e1420;
+    --border: #3a4458;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+}
+
+#menubar {
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+#menubar[hidden] { display: none; }
+
+.menu { position: relative; }
+.menu summary {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 4px;
+  list-style: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover,
+.menu[open] summary { background: rgba(255, 255, 255, 0.18); }
+.menu[open] { z-index: 2; }
+.menu button {
+  display: block;
+  position: relative;
+  width: 160px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.menu button:hover:not(:disabled) { background: var(--bg); }
+.menu button:disabled { color: var(--muted); cursor: not-allowed; }
+
+main {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.screen[hidden] { display: none; }
+
+h1 { margin: 0 0 16px; font-size: 1.4rem; }
+p { margin: 4px 0; color: var(--muted); }
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+label.inline { display: flex; gap: 8px; align-items: center; }
+
+input[type="text"], input[type="password"], select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+input[type="checkbox"] { width: 1rem; height: 1rem; margin: 0; }
+
+button {
+  padding: 9px 18px;
+  margin-top: 8px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+button.secondary {
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border);
+}
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.buttons button { margin-top: 0; }
+
+:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; }
