@@ -7,6 +7,7 @@ import java.util.Date;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class Contact {
+
     private int id;
     private String firstName;
     private String lastName;
@@ -18,8 +19,10 @@ public class Contact {
     private String hobbies[];
     private String instagram;
     private Date birthDate;
+    private String comments;
+    private String picture;
 
-    public Contact(int id, String firstName, String lastName, String email, boolean isKnown, String cellPhoneNumber, String type, char gender, String[] hobbies, String instagram, Date birthDate) {
+    public Contact(int id, String firstName, String lastName, String email, boolean isKnown, String cellPhoneNumber, String type, char gender, String[] hobbies, String instagram, Date birthDate, String comments, String picture) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -31,18 +34,18 @@ public class Contact {
         this.hobbies = hobbies;
         this.instagram = instagram;
         this.birthDate = birthDate;
-        //TODO increase picture an comment
+        this.comments = comments;
+        this.picture = picture;
     }
 
     @Override
     public String toString() {
-        return "id=" + id + " \nfirstName=" + firstName + " \nlastName=" + lastName 
-                + "\n email=" + email + "\n isKnown=" + isKnown + "\n cellPhoneNumber=" + cellPhoneNumber 
-                + "\n type=" + type + "\n gender=" + gender + "\n hobbies=" + hobbies 
-                + "\n instagram=" + instagram + "\n birthDate=" + birthDate + '}';
+        return "id=" + getId() + " \nfirstName=" + getFirstName() + " \nlastName=" + getLastName()
+                + "\n email=" + getEmail() + "\n isKnown=" + isIsKnown() + "\n cellPhoneNumber=" + getCellPhoneNumber()
+                + "\n type=" + getType() + "\n gender=" + getGender() + "\n hobbies=" + getHobbies()
+                + "\n instagram=" + getInstagram() + "\n birthDate=" + getBirthDate() + '}';
     }
 
-    
     /**
      * @return the id
      */
@@ -196,6 +199,33 @@ public class Contact {
     public void setBirthDate(Date birthDate) {
         this.birthDate = birthDate;
     }
-    
-    
+
+    /**
+     * @return the comments
+     */
+    public String getComments() {
+        return comments;
+    }
+
+    /**
+     * @param comments the comments to set
+     */
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
+
+    /**
+     * @return the picture
+     */
+    public String getPicture() {
+        return picture;
+    }
+
+    /**
+     * @param picture the picture to set
+     */
+    public void setPicture(String picture) {
+        this.picture = picture;
+    }
+
 }

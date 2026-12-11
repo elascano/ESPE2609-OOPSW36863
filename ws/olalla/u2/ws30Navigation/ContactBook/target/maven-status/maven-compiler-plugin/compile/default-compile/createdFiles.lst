@@ -1,0 +1,8 @@
+ec\edu\espe\view\ContactsBookSplash.class
+ec\edu\espe\view\FrmAddContacts.class
+ec\edu\espe\view\FrmAddContacts$1.class
+ec\edu\espe\view\FrmLogin.class
+ec\edu\espe\utils\EmailValidator.class
+ec\edu\espe\view\FrmFindContacts.class
+ec\edu\espe\view\FrmContactsBook.class
+ec\edu\espe\model\Contact.class
