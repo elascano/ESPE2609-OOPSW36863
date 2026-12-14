@@ -1,0 +1,105 @@
+=====Cómo agregar la Splash Screen en index.js archivo======
+Para poner la pantalla de carga (splashScreen) en este servidor nativo sin Express, solo tienes que:
+
+Agregar la función splashScreen() dentro de ./views/plantillas.js (igual que en el paso anterior, apuntando content="2;url=/menu").
+
+Cambiar el enlace de Inicio en plantillas.js a <a href="/menu">Inicio</a>.
+
+Modificar únicamente estas líneas en el bloque if (ruta === '/') de este archivo:
+
+TypeScript-------------------------------------------------------------------------
+            if (ruta === '/') {
+                responder(res, html.splashScreen());
+            }
+            else if (ruta === '/menu') {
+                responder(res, html.pagina('Inicio', html.inicio()));
+            }
+            else if (ruta === '/crear') {
+                responder(res, html.pagina('Crear producto', html.formularioCrear()));
+            }
+Y respecto a las dos colecciones (laptops y smartphones), la adaptación de ProductoController funciona exactamente igual aquí sin tocar una sola línea de este servidor.
+
+======Cómo separar Laptops y Smartphones en diferentes colecciones en MongoDB=====
+En el driver nativo de MongoDB, no hace falta ejecutar ningún comando previo 
+para crear una colección; MongoDB la crea automáticamente en el instante en que 
+insertas el primer documento llamando a db.collection('nombre_coleccion').
+
+Para mantener el polimorfismo en tu controlador usando dos colecciones separadas 
+(laptops y smartphones), simplemente declaras dos propiedades Collection en 
+ProductoController y eliges cuál usar según el tipo o la instancia del producto:
+-----------------------------------------------------
+import { Collection, Db, ObjectId } from 'mongodb';
+import { Producto } from '../models/Producto.js';
+import { Laptop } from '../models/Laptop.js';
+import { Smartphone } from '../models/Smartphone.js';
+
+export class ProductoController {
+  // Declaramos una colección por cada tipo
+  private laptopsCol: Collection;
+  private smartphonesCol: Collection;
+
+  constructor(db: Db) {
+    // MongoDB las creará automáticamente al insertar el primer registro
+    this.laptopsCol = db.collection('laptops');
+    this.smartphonesCol = db.collection('smartphones');
+  }
+
+  // CREATE: Enruta automáticamente según la clase hija (instanceof)
+  public async crearProducto(producto: Producto): Promise<ObjectId> {
+    const coleccion = producto instanceof Laptop ? this.laptopsCol : this.smartphonesCol;
+    const resultado = await coleccion.insertOne(producto.toDocument());
+    producto._id = resultado.insertedId;
+    return resultado.insertedId;
+  }
+
+  // READ: Consulta ambas colecciones en paralelo y las une en un solo arreglo polimórfico
+  public async obtenerTodos(): Promise<Producto[]> {
+    const [docsLaptops, docsPhones] = await Promise.all([
+      this.laptopsCol.find().toArray(),
+      this.smartphonesCol.find().toArray(),
+    ]);
+
+    const laptops = docsLaptops.map(
+      (doc) => new Laptop(doc.nombre, doc.precioBase, doc.ramGB, doc._id)
+    );
+    const smartphones = docsPhones.map(
+      (doc) => new Smartphone(doc.nombre, doc.precioBase, doc.operador, doc._id)
+    );
+
+    return [...laptops, ...smartphones];
+  }
+
+  // UPDATE: Busca primero en laptops; si no está ahí, actualiza en smartphones
+  public async actualizarPrecio(id: ObjectId, nuevoPrecioBase: number): Promise<boolean> {
+    const docLaptop = await this.laptopsCol.findOne({ _id: id });
+    if (docLaptop) {
+      const laptop = new Laptop(docLaptop.nombre, nuevoPrecioBase, docLaptop.ramGB, docLaptop._id);
+      const res = await this.laptopsCol.updateOne(
+        { _id: id },
+        { $set: { precioBase: nuevoPrecioBase, precioFinal: laptop.calcularPrecioFinal() } }
+      );
+      return res.modifiedCount > 0;
+    }
+
+    const docPhone = await this.smartphonesCol.findOne({ _id: id });
+    if (docPhone) {
+      const phone = new Smartphone(docPhone.nombre, nuevoPrecioBase, docPhone.operador, docPhone._id);
+      const res = await this.smartphonesCol.updateOne(
+        { _id: id },
+        { $set: { precioBase: nuevoPrecioBase, precioFinal: phone.calcularPrecioFinal() } }
+      );
+      return res.modifiedCount > 0;
+    }
+
+    return false;
+  }
+
+  // DELETE: Intenta borrar en ambas colecciones
+  public async eliminarProducto(id: ObjectId): Promise<boolean> {
+    const resLaptop = await this.laptopsCol.deleteOne({ _id: id });
+    if (resLaptop.deletedCount > 0) return true;
+
+    const resPhone = await this.smartphonesCol.deleteOne({ _id: id });
+    return resPhone.deletedCount > 0;
+  }
+}

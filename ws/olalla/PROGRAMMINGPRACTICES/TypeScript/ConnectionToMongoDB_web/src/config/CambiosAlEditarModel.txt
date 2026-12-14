@@ -1,0 +1,57 @@
+Cuando modificas tus **Models** (por ejemplo, agregas una nueva clase hija como `Tablet` o añades propiedades nuevas a `Laptop`) y ajustas el **Controller**, el impacto en la capa **View** (`WebView.ts` y `plantillas.js`) es bastante predecible.
+
+Gracias al **polimorfismo**, muchas partes de tu vista funcionan de forma automática, pero hay puntos específicos donde sí debes intervenir.
+
+---
+
+### 1. Lo que NO necesitas tocar (Magia del Polimorfismo)
+
+* **`inventario(productos)`**: Como llama a `p.obtenerEspecificaciones()`, si agregas un nuevo modelo o cambias los cálculos internos de un modelo existente, la lista del inventario se actualizará automáticamente sin tocar una sola línea de esta función.
+* **`selector(productos)`**, **`formularioActualizar`** y **`formularioEliminar`**: Mientras tus modelos sigan heredando de `Producto` (teniendo `_id`, `nombre` y `precioBase`), los menús desplegables seguirán funcionando intactos.
+
+---
+
+### 2. Lo que SÍ debes cambiar en `plantillas.js` (HTML)
+
+#### A. Si agregas una nueva clase hija (ej. `Tablet`)
+
+Tendrás que actualizar `formularioCrear()` para que el usuario pueda elegirla e ingresar sus datos propios:
+
+1. **En el `<select name="tipo">**`: Añade la nueva `<option value="TABLET">Tablet (...)</option>`.
+2. **En los `<label>` del formulario**: Agrega los `<input>` específicos para ese nuevo modelo (ej. `<input type="number" name="pulgadas">`).
+
+#### B. Si agregas o cambias atributos en un modelo existente
+
+Por ejemplo, si en `Laptop` cambias `ramGB` por `procesador`, debes cambiar el atributo `name` del `<input>` en `formularioCrear()` para que coincida exactamente con lo que el servidor leerá en `datos.get('procesador')`:
+
+```html
+<label>
+  Procesador (solo laptop)
+  <input type="text" name="procesador">
+</label>
+
+```
+
+---
+
+### 3. Lo que SÍ debes cambiar en `WebView.ts` (Si cambias métodos del Controller)
+
+En tu arquitectura actual, `WebView` actúa como el puente entre `ProductoController` y el servidor HTTP.
+
+* **Si mantienes los mismos nombres de métodos en el controlador** (`crearProducto`, `listarProductos`, `actualizarPrecio`, `eliminarProducto`), **no tienes que tocar `WebView.ts**`.
+* **Si agregas una nueva acción al controlador** (por ejemplo, `buscarPorTipo(tipo)` o `aplicarDescuentoGlobal(porcentaje)`):
+1. Debes asegurarte de que `WebView` tenga donde guardar el resultado (ya usa `this.productos` y `this.mensaje`, así que suele bastar con eso).
+2. Si creas una nueva pantalla para esa acción, deberás crear una nueva función en `plantillas.js` (ej. `formularioDescuento()`) y conectarla a una nueva ruta en `index.ts`.
+
+
+
+---
+
+### Regla de Oro (Checklist de Sincronización)
+
+Cada vez que agregues un dato nuevo al sistema, verifica esta cadena de 4 eslabones en orden:
+
+1. **Model (`Laptop.ts`)**: ¿Está la propiedad en el `constructor` y dentro de `toDocument()`?
+2. **HTML (`plantillas.js`)**: ¿Existe un `<input name="nuevoDato">` en `formularioCrear`?
+3. **Servidor (`index.ts`)**: ¿Se está leyendo `datos.get('nuevoDato')` al recibir el `POST /crear` para pasárselo al constructor?
+4. **Controller (`ProductoController.ts`)**: Al leer de MongoDB (`listarProductos`), ¿se está pasando `doc.nuevoDato` al reconstruir `new Laptop(...)`?

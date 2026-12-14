@@ -46,7 +46,7 @@ public class AnimalFarmApp {
         Cow cow = new Cow(true, 10, 20, "houlstein", bornOnDate);
         cow.milk();
         
-        /*
+        
         
         FarmAnimal pig = new Pig(true, 3, "Berkshire", new Date(2020, 15, 1));
         System.out.println("Pig -->" + pig);
@@ -54,6 +54,6 @@ public class AnimalFarmApp {
         FarmAnimal sheep = new Sheep(new Date(), 4, "Merino", new Date(2023, 10, 5));
         System.out.println("Sheep -->" + sheep);
 
-        */
+        
     }
 }

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "POO",
+    "teacher_id": "PR001",
+    "student_ids": [
+      "ES001"
+    ]
+  },
+  {
+    "name": "Matematicas",
+    "teacher_id": "PR002",
+    "student_ids": [
+      "ES002"
+    ]
+  }
+]
