@@ -1,0 +1,40 @@
+1. Intall pymongo
+2. Connect Mongo I need Uri the Connect 
+"mongodb+srv://hjose303:Nestor19Jose@cluster0.xnckdig.mongodb.net/"
+3. DataBase name = OOP
+4. self.client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+5. select DataBase:
+    self.client[dbname]
+6. para insertar datos crear un diaccionario y de ahi mandamos la informacion
+------------------------------------------------------------------------------------------------
+Interfaces Graficas en Python
+1. VENTANA PRINCIPAL Y CONTENEDORES
+- Ventana principal (Tk): root = tk.Tk()
+- Marco / Contenedor (Frame): frame = tk.Frame(root)
+- Marco con titulo (LabelFrame): lf = ttk.LabelFrame(root, text="Titulo")
+
+2. TEXTO Y ENTRADAS DE DATOS
+- Etiqueta de texto (Label): lbl = tk.Label(root, text="Nombre:")
+- Campo de texto de una linea (Entry): entry = tk.Entry(root)
+- Area de texto multilinea (Text): txt = tk.Text(root, height=5, width=30)
+- Spinbox / Selector numerico (Spinbox): spin = tk.Spinbox(root, from_=0, to=100)
+
+3. BOTONES Y SELECCIONES
+- Boton (Button): btn = tk.Button(root, text="Guardar", command=accion)
+- Casilla de verificacion (Checkbutton): chk = tk.Checkbutton(root, text="Activo", variable=var_bool)
+- Boton de radio (Radiobutton): rb = tk.Radiobutton(root, text="Opcion 1", variable=var_str, value="op1")
+- Lista desplegable (Combobox de ttk): combo = ttk.Combobox(root, values=["Opcion A", "Opcion B"])
+- Lista de seleccion (Listbox): lb = tk.Listbox(root)
+
+4. TABLAS, BARRAS Y MENSAJES
+- Tabla / Arbol de datos (Treeview de ttk): tree = ttk.Treeview(root, columns=("col1", "col2"), show="headings")
+- Barra de desplazamiento (Scrollbar): scroll = tk.Scrollbar(root, orient="vertical", command=widget.yview)
+- Barra de progreso (Progressbar de ttk): prog = ttk.Progressbar(root, mode="determinate", value=50)
+- Menu superior (Menu): menubar = tk.Menu(root)
+- Ventana emergente / Alerta (messagebox): messagebox.showinfo("Titulo", "Mensaje")
+
+POSICIONAMIENTO DE ELEMENTOS (GESTORES DE GEOMETRIA)
+---------------------------------------------------
+- En bloque (arriba/abajo/lados): widget.pack(padx=5, pady=5)
+- En cuadricula (filas y columnas): widget.grid(row=0, column=0)
+- En coordenadas exactas (x, y): widget.place(x=10, y=20)

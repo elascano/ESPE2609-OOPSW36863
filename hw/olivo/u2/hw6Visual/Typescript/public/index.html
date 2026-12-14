@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Contactos - TypeScript</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Gestión de Contactos</h1>
+
+    <section class="card">
+      <h2>Formulario de Contacto</h2>
+      <form id="contactForm">
+        <div class="grid">
+          <div class="field">
+            <label for="firstname">Nombre *</label>
+            <input type="text" id="firstname" name="firstname" required />
+          </div>
+
+          <div class="field">
+            <label for="lastname">Apellido *</label>
+            <input type="text" id="lastname" name="lastname" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Teléfono</label>
+            <input type="text" id="phone" name="phone" />
+          </div>
+
+          <div class="field">
+            <label for="type">Tipo</label>
+            <select id="type" name="type">
+              <option value="Family">Family</option>
+              <option value="Friend">Friend</option>
+              <option value="Work">Work</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gender">Género</label>
+            <select id="gender" name="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="birthday">Fecha de nacimiento</label>
+            <input type="date" id="birthday" name="birthday" />
+          </div>
+
+          <div class="field">
+            <label for="hobbies">Pasatiempos (selección múltiple)</label>
+            <select id="hobbies" name="hobbies" multiple size="4">
+              <option value="Reading">Reading</option>
+              <option value="Sports">Sports</option>
+              <option value="Music">Music</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Travel">Travel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field checkbox-field">
+          <label>
+            <input type="checkbox" id="isknown" name="isknown" />
+            Contacto conocido (Is Known)
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="comments">Comentarios</label>
+          <textarea id="comments" name="comments" rows="3"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btnAdd">Agregar</button>
+          <button type="button" id="btnUpdate">Actualizar</button>
+          <button type="button" id="btnDelete" class="danger">Eliminar</button>
+          <button type="button" id="btnClear" class="secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Buscar y Listar Contactos</h2>
+      <div class="search-bar">
+        <input type="text" id="searchFirstname" placeholder="Buscar por nombre..." />
+        <input type="text" id="searchLastname" placeholder="Buscar por apellido..." />
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Conocido</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Tipo</th>
+              <th>Género</th>
+              <th>Pasatiempos</th>
+              <th>Cumpleaños</th>
+              <th>Comentarios</th>
+            </tr>
+          </thead>
+          <tbody id="contactsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
