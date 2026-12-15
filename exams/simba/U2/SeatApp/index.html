@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SeatApp</title>
+  <link rel="stylesheet" href="/src/view/style.css" />
+</head>
+<body>
+  <h2>Seat Management</h2>
+
+  <form id="seatForm">
+    <input type="text" id="rowInput" placeholder="Row (A)" maxlength="3" required />
+    <input type="number" id="numberInput" placeholder="Number (1)" min="1" required />
+    <select id="categorySelect">
+      <option value="VIP">VIP</option>
+      <option value="Standard">Standard</option>
+      <option value="Economy">Economy</option>
+    </select>
+    <input type="number" id="priceInput" placeholder="Price (25)" step="0.01" min="0.01" required />
+    <button type="submit">Save</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Row</th>
+        <th>Number</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Total (+Tax)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="seatTableBody"></tbody>
+  </table>
+
+  <script type="module" src="/src/view/main.ts"></script>
+</body>
+</html>
