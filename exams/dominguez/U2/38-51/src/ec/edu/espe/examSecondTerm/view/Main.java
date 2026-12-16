@@ -1,11 +1,12 @@
-package ec.edu.espe.exam[econdTerm.view;
+package ec.edu.espe.examSecondTerm.view;
 
 
-**
-"*
- * @author Mate Dominguez,@ESPEJ */
+/**
+ *
+ * @author Mate Dominguez,@ESPE
+ */
 
-public bìass Maio {
+public class Main {
 
 }
 

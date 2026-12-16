@@ -40,7 +40,7 @@ public class D extends A {
     }
 
     @Override
-    public String describe() {
-        return "D(name=" + getName() + ", composedF=" + composedF.size() + ", aggregatedE=" + aggregatedE.size() + ")";
+    public String toString() {
+        return "D{" + "composedF=" + composedF + ", aggregatedE=" + aggregatedE + '}';
     }
 }

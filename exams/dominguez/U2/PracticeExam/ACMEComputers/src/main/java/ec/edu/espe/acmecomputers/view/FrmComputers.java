@@ -20,7 +20,6 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * ACME Computers: add, update, delete, search by id and list.
  *
  * @author Brain Training, @ESPE
  */
