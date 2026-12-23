@@ -1,0 +1,1 @@
+{"name":"hw14-mongodb-lesly","version":"1.0.0","type":"commonjs","scripts":{"start":"node view/main.js"},"dependencies":{"mongodb":"^6.8.0"}}

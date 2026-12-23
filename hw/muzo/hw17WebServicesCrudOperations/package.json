@@ -1,0 +1,1 @@
+{"name":"hw17-web-services-lesly-muzo","version":"1.0.0","description":"Customer CRUD API","type":"commonjs","main":"index.js","scripts":{"start":"node index.js","dev":"node --watch index.js"},"dependencies":{"express":"^4.21.0","mongoose":"^8.7.0","dotenv":"^16.4.5"}}
