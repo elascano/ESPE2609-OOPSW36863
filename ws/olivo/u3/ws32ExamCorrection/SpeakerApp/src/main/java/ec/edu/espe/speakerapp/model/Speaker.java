@@ -1,3 +1,4 @@
+
 package ec.edu.espe.speakerapp.model;
 
 /**
@@ -5,25 +6,24 @@ package ec.edu.espe.speakerapp.model;
  * @author Nestor Olivo , @ESPE, 404Founders
  */
 public class Speaker {
-    
-    //Constructor
-    public Speaker(int id, String name, String model, boolean bluetooth, float price) {
-        this.id = id;
-        this.name = name;
-        this.model = model;
-        this.bluetooth = bluetooth;
-        this.price = price;
-    }
-
-
-    //Encapsulation
     private int id;
     private String name;
     private String model;
-    private boolean bluetooth;
     private float price;
+    private boolean bluetooth;
 
-    //getters and setters
+    public Speaker(int id, String name, String model, float price, boolean bluetooth) {
+        this.id = id;
+        this.name = name;
+        this.model = model;
+        this.price = price;
+        this.bluetooth = bluetooth;
+    }
+
+    public Speaker() {
+    }
+
+    
     /**
      * @return the id
      */
@@ -67,6 +67,20 @@ public class Speaker {
     }
 
     /**
+     * @return the price
+     */
+    public float getPrice() {
+        return price;
+    }
+
+    /**
+     * @param price the price to set
+     */
+    public void setPrice(float price) {
+        this.price = price;
+    }
+
+    /**
      * @return the bluetooth
      */
     public boolean isBluetooth() {
@@ -80,17 +94,14 @@ public class Speaker {
         this.bluetooth = bluetooth;
     }
 
-    /**
-     * @return the price
-     */
-    public float getPrice() {
-        return price;
+    @Override
+    public String toString() {
+        return "Speaker{" + "id=" + id 
+                + ", name=" + name 
+                + ", model=" + model 
+                + ", price=" + price 
+                + ", bluetooth=" + bluetooth + '}';
     }
-
-    /**
-     * @param price the price to set
-     */
-    public void setPrice(float price) {
-        this.price = price;
-    }
+    
+    
 }
